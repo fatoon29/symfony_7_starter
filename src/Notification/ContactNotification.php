@@ -2,23 +2,17 @@
 
 namespace App\Notification;
 
-use App\Entity\User;
-use Twig\Environment;
 use App\Entity\Contact;
-use App\Entity\InvestInvitation;
-use App\Entity\Reseller;
-use App\Entity\Sponsorship;
+
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mailer\MailerInterface;
 
 class ContactNotification
 {
-    private $renderer;
     private $mailer;
 
-    public function __construct(Environment $renderer, MailerInterface $mailer)
+    public function __construct(MailerInterface $mailer)
     {
-        $this->renderer = $renderer;
         $this->mailer = $mailer;
     }
 
